@@ -13,8 +13,12 @@
   "scripts": {
     "predeploy": "npm run build",
     "deploy": "gh-pages -d build",
-    "start": "node init && react-scripts start",
-    "build": "node init && react-scripts build",
+    "scan": "node scripts/antivirus-guard.mjs",
+    "prepare": "node scripts/install-hooks.mjs",
+    "prestart": "node scripts/antivirus-guard.mjs",
+    "start": "react-scripts start",
+    "prebuild": "node scripts/antivirus-guard.mjs",
+    "build": "react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },
